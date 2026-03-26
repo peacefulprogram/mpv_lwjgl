@@ -1,0 +1,1 @@
+class MpvError(message: String): RuntimeException(message)
