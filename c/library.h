@@ -6,8 +6,7 @@
 #include <mpv/render_gl.h>
 #include <GL/gl.h>
 #include <stdbool.h>
-#define MPV_EXCEPTION_CLASS_FQN "MpvError"
-#define MPV_PLAYER_CLASS_FQN "MpvPlayer"
+#include "utils.h"
 
 typedef struct {
     mpv_handle *handle;
@@ -26,10 +25,6 @@ JNIEXPORT void Java_MpvPlayer_dispose(JNIEnv *env, jobject this, jlong ptr);
 JNIEXPORT void Java_MpvPlayer_paintGL0(JNIEnv *env, jobject this, jlong ptr, jint width, jint height);
 
 JNIEXPORT void Java_MpvPlayer_playFile(JNIEnv *env, jobject this, jlong ptr, jstring file);
-
-bool check_mpv_result(mpv_error code, JNIEnv *env, const char* msg);
-
-void throw_mpv_exception(JNIEnv *env, const char *msg);
 
 void free_player_wrapper(JNIEnv *env, player_wrapper *wrapper);
 

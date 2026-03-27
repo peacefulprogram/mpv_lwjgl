@@ -30,9 +30,18 @@ class MpvPlayer : AWTGLCanvas(GLData()) {
     }
 
     private fun needUpdate() {
-        SwingUtilities.invokeLater {
-            render()
+        if (context != 0L) {
+            SwingUtilities.invokeLater {
+                if (context != 0L) {
+                    render()
+                }
+            }
         }
+    }
+
+    override fun removeNotify() {
+        super.removeNotify()
+        dispose(handle)
     }
 
     private external fun paintGL0(handle: Long, width: Int, height: Int)
@@ -50,9 +59,6 @@ class MpvPlayer : AWTGLCanvas(GLData()) {
     private external fun dispose(handle: Long)
 
     companion object {
-        init {
-            System.loadLibrary("liblwjgl_mpv")
-        }
 
         @JvmStatic
         fun getProcAddress(name: String): Long {
